@@ -11,32 +11,45 @@
   const CORPUS = [
     {
       id: 'CHUNK-01 // IDENTITY',
-      title: 'Profile, Role & Contact',
+      title: 'Self Introduction & Profile',
       keywords:
-        'krishna krishnadas panicker who are you intro about bio role ai developer engineer kochi kerala acquarius capstorm contact email phone github resume location',
+        'self introduction introduce yourself intro who are you about bio overview summary profile krishna krishnadas panicker ai developer engineer kochi kerala',
       content:
-        'Krishnadas Panicker is an AI Developer based in Kochi, Kerala, India, working at Acquarius Capstorm Limited since June 2026. He focuses on recruitment automation, applicant tracking systems, voice AI calling pipelines, and production LLM tooling. He can be reached at krishnadaspanicker82@gmail.com, +91 8281884477, or on GitHub at github.com/krishnadaskichu.',
+        'Krishnadas Panicker is an AI Developer based in Kochi, Kerala, working at Acquarius Capstorm Limited since June 2026. He holds a BTech in Computer Science and builds production RAG pipelines, AI applicant tracking systems, voice AI calling workflows, and HR automation using Python, FastAPI, Gemini, Claude, and FAISS.',
       bullets: [
-        'Role: AI Developer at Acquarius Capstorm Limited (since June 2026)',
-        'Location: Kochi, Kerala, India',
-        'Contact: krishnadaspanicker82@gmail.com · +91 8281884477 · github.com/krishnadaskichu'
+        'AI Developer at Acquarius Capstorm Limited (since June 2026)',
+        'BTech in Computer Science · Planned MBA in Data Science (2027–2029)',
+        'Core focus: RAG, Voice AI, ATS automation, and LLM tooling'
       ]
     },
     {
       id: 'CHUNK-02 // EXPERIENCE',
-      title: 'Work Experience & Timeline',
+      title: 'Current Role & Work Experience',
       keywords:
-        'experience work job career timeline acquarius capstorm supervista brillen.de resonate cx totoys internship luminar technolab whatsapp leave management 68 employees',
+        'current role experience work job career timeline company where does he work acquarius capstorm supervista brillen.de resonate cx totoys internship whatsapp leave management 68 employees',
       content:
-        'Since June 2026, Krishna has worked as an AI Developer at Acquarius Capstorm Limited, building end-to-end recruitment, HR operations, and client web workflows for SuperVista Group, SuperVista Academy, brillen.de, and Resonate CX. He also built a Python/FastAPI WhatsApp Leave Management backend synced with Google Sheets for 68 employees. Prior to joining Acquarius Capstorm, he completed technical training at Luminar Technolab and an internship at TOTOYS.',
+        'Since June 2026, Krishna has worked as an AI Developer at Acquarius Capstorm Limited, building end-to-end recruitment, HR operations, and client web workflows for SuperVista Group, SuperVista Academy, brillen.de, and Resonate CX. He also built a Python/FastAPI WhatsApp Leave Management backend synced with Google Sheets for 68 employees. Earlier, he completed training at Luminar Technolab (Feb 2024 – Aug 2024) and an internship at TOTOYS.',
       bullets: [
         'Acquarius Capstorm Limited (June 2026 – Present): AI Developer',
         'Client Workflows: SuperVista Group, SuperVista Academy, brillen.de, Resonate CX',
-        'Prior: Internship at TOTOYS & AI/Data Science training at Luminar Technolab'
+        'Prior: Internship at TOTOYS & Luminar Technolab (Feb 2024 – Aug 2024)'
       ]
     },
     {
-      id: 'CHUNK-03 // ATS-SMART-SCREEN',
+      id: 'CHUNK-03 // PROJECTS-OVERVIEW',
+      title: 'Flagship Projects',
+      keywords:
+        'flagship projects projects portfolio built showcase best work main projects apps systems what has he built',
+      content:
+        'Krishna’s flagship projects include: (1) ATS Smart Screen — a full-stack AI Applicant Tracking System where hiring-manager prompts override the job description during semantic ranking; (2) Outbound AI Screening Caller (Resonate CX) — automated Exotel + Google Speech + WhatsApp calling with OCR phone extraction from resumes; (3) JARVIS-OS — a local Windows voice assistant with "Hey Jarvis" wake-word tool execution; and (4) the brillen.de Store Locator and WhatsApp Leave Management backend (68 staff).',
+      bullets: [
+        'ATS Smart Screen: FastAPI, Gemini, Sentence Transformers & FAISS',
+        'Outbound AI Screening Caller: Exotel, Google Speech, WhatsApp Cloud API & OCR',
+        'JARVIS-OS: FastAPI, WebSockets, SQLite & Gemini wake-word desktop assistant'
+      ]
+    },
+    {
+      id: 'CHUNK-04 // ATS-SMART-SCREEN',
       title: 'ATS Smart Screen (ATS_AI_ENTERPRISE_V3)',
       keywords:
         'ats smart screen applicant tracking system resume screening fastapi sqlalchemy alembic mysql postgresql supabase gemini sentence transformers faiss hiring manager prompt jd',
@@ -49,7 +62,7 @@
       ]
     },
     {
-      id: 'CHUNK-04 // VOICE-AI-CALLER',
+      id: 'CHUNK-05 // VOICE-AI-CALLER',
       title: 'Outbound AI Screening Caller (Resonate CX Calling AI)',
       keywords:
         'voice ai caller outbound calling resonate cx exotel telephony speech pipeline whatsapp cloud api ocr phone extraction screening interview automation',
@@ -62,7 +75,7 @@
       ]
     },
     {
-      id: 'CHUNK-05 // JARVIS-OS',
+      id: 'CHUNK-06 // JARVIS-OS',
       title: 'JARVIS-OS Desktop Assistant & Automation Suite',
       keywords:
         'jarvis os voice assistant desktop windows websocket sqlite wake word hey jarvis automation apps script linkedin auto resume downloader puppeteer brillen store locator',
@@ -75,10 +88,10 @@
       ]
     },
     {
-      id: 'CHUNK-06 // TECH-STACK',
+      id: 'CHUNK-07 // TECH-STACK',
       title: 'Technical Stack, Cloud, Databases & Frontend',
       keywords:
-        'tech stack skills python fastapi uvicorn pydantic rest api webhooks puppeteer gemini anthropic claude rag faiss pytorch ocr voice speech machine learning feature engineering llm evaluation tool calling agents tf-idf cosine similarity aws ec2 rds ecr app runner docker sql postgresql mysql sqlite supabase render digitalocean netlify google ai studio power bi git github html css javascript tailwind responsive svg frontend ui',
+        'tech stack skills tools languages python fastapi uvicorn pydantic rest api webhooks puppeteer gemini anthropic claude rag faiss pytorch ocr voice speech machine learning feature engineering llm evaluation tool calling agents tf-idf cosine similarity aws ec2 rds ecr app runner docker sql postgresql mysql sqlite supabase render digitalocean netlify google ai studio power bi git github html css javascript tailwind responsive svg frontend ui',
       content:
         'Krishna’s technical stack spans four pillars: (1) AI, LLMs & Retrieval — Google Gemini API, RAG Pipelines, FAISS, Claude, Sentence Transformers, Prompt Engineering, AI Guardrails, PyTorch, NLP & OCR, Semantic Search, Voice AI & Speech Pipelines, Machine Learning, Feature Engineering, LLM Evaluation, Tool Calling / AI Agents, and TF-IDF & Cosine Similarity; (2) Backend & Automation — Python, FastAPI, Uvicorn, WebSockets, SQLAlchemy, Alembic, Exotel Telephony, WhatsApp Cloud API, Google Apps Script, REST APIs & Webhooks, Pydantic, Puppeteer, Google Workspace APIs, and Geolocation & Maps; (3) Tools, Databases & Cloud — AWS (EC2 / ECR / RDS / App Runner), PostgreSQL, MySQL, SQLite, Supabase, SQL, Docker, Render, Netlify, DigitalOcean, Google AI Studio, Git & GitHub, and Power BI; (4) Frontend & UI — JavaScript, Tailwind CSS, HTML5, CSS3, Responsive Design, and SVG Animations.',
       bullets: [
@@ -88,16 +101,28 @@
       ]
     },
     {
-      id: 'CHUNK-07 // EDUCATION',
+      id: 'CHUNK-08 // EDUCATION',
       title: 'Education & Academic Background',
       keywords:
         'education degree btech b.tech computer science engineering graduation college mba data science luminar technolab certification training academic qualification',
       content:
-        'Krishna holds a BTech in Computer Science. He also completed technical training in Python Data Science, Machine Learning, AI, and Power BI at Luminar Technolab in Kakkanad, Kochi, and plans to pursue an MBA in Data Science (2027–2029) while continuing to target AI Engineer roles.',
+        'Krishna holds a BTech in Computer Science. He completed technical training in Python Data Science, Machine Learning, AI, and Power BI at Luminar Technolab in Kakkanad, Kochi (Feb 2024 – Aug 2024), and plans to pursue an MBA in Data Science (2027–2029).',
       bullets: [
         'BTech in Computer Science',
-        'Python Data Science, ML, AI & Power BI training — Luminar Technolab, Kochi',
+        'Python Data Science, ML, AI & Power BI (Feb 2024 – Aug 2024) — Luminar Technolab, Kochi',
         'Planned MBA in Data Science (2027–2029)'
+      ]
+    },
+    {
+      id: 'CHUNK-09 // CONTACT',
+      title: 'Contact Details',
+      keywords:
+        'contact reach email mail id phone number call mobile hire hiring touch',
+      content:
+        'Phone: +91 8281884477\nEmail: krishnadaspanicker82@gmail.com',
+      bullets: [
+        'Phone: +91 8281884477',
+        'Email: krishnadaspanicker82@gmail.com'
       ]
     }
   ];
@@ -140,9 +165,13 @@
 
   function buildLocalReply(query, chunks) {
     if (!chunks.length) {
-      return 'Krishna’s chatbot could not find an exact match in the portfolio knowledge base for that query. Try asking about Krishna’s BTech degree, Claude and AI skills, ATS Smart Screen, Voice AI Caller, JARVIS-OS, or contact details.';
+      return 'Krishna’s chatbot could not find an exact match in the portfolio knowledge base for that query. Try asking about Self Introduction, Current Role, Flagship Projects, BTech degree, Claude and AI skills, or contact details.';
     }
     const top = chunks[0];
+    // Return phone & email cleanly without appending unrelated chunks
+    if (top.id === 'CHUNK-09 // CONTACT') {
+      return top.content;
+    }
     const extra = chunks
       .slice(1)
       .map((c) => `• ${c.title}: ${c.bullets[0]}`)

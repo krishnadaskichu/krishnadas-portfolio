@@ -1,0 +1,602 @@
+/* =========================================================
+   Krishnadas Panicker — AI Engineer Portfolio
+   Theme: Obsidian Dark + Solar Yellow (#FACC15)
+   ========================================================= */
+
+:root {
+  --bg-obsidian: #09090b;
+  --surface: #141418;
+  --surface-elevated: #18181d;
+  --solar-yellow: #facc15;
+  --text-primary: #fafafa;
+  --text-muted: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Subtle Obsidian Dot-Grid Canvas Background */
+.bg-grid-pattern {
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.045) 0%, transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+/* Floating Glass Pill Navigation & Action Bars */
+.glass-pill {
+  background: rgba(20, 20, 24, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* =========================================================
+   Step 1: Hero Section
+   ========================================================= */
+.hero-title {
+  font-size: clamp(3.3rem, 11vw, 8.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+}
+
+.hero-crowd-card {
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.85),
+    0 0 42px rgba(250, 204, 21, 0.1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.hero-crowd-card:hover {
+  border-color: rgba(250, 204, 21, 0.62);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.9),
+    0 0 54px rgba(250, 204, 21, 0.18);
+}
+
+/* =========================================================
+   Step 2: About & 2×2 Skills Bento Grid
+   ========================================================= */
+.bento-card {
+  background: linear-gradient(180deg, rgba(22, 22, 27, 0.92) 0%, rgba(15, 15, 19, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s ease,
+              transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease;
+}
+
+.bento-card:hover {
+  border-color: rgba(250, 204, 21, 0.28);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.62);
+}
+
+.bento-portrait-wrap {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+}
+
+.bento-portrait-img {
+  filter: grayscale(100%) contrast(1.06);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.bento-portrait-wrap:hover .bento-portrait-img {
+  transform: scale(1.04);
+  filter: grayscale(100%) contrast(1.12);
+}
+
+.meta-pill {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d4d4d8;
+}
+
+.step-index-badge {
+  background: rgba(250, 204, 21, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.38);
+  color: var(--solar-yellow);
+  font-weight: 600;
+}
+
+.skill-pill-flagship {
+  background: #fafafa;
+  color: #09090b;
+  font-weight: 600;
+  border: 1px solid #fafafa;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.skill-pill-flagship:hover {
+  background: var(--solar-yellow);
+  border-color: var(--solar-yellow);
+  transform: translateY(-1px);
+}
+
+.skill-pill {
+  background: rgba(255, 255, 255, 0.025);
+  color: #d4d4d8;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.skill-pill:hover {
+  border-color: rgba(250, 204, 21, 0.48);
+  color: #fafafa;
+  background: rgba(250, 204, 21, 0.06);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   Step 3: 3D Skeuomorphic Project Folders
+   ========================================================= */
+.folder-trigger {
+  display: block;
+  width: 100%;
+}
+
+.folder-3d {
+  position: relative;
+  height: 232px;
+  perspective: 1100px;
+}
+
+.folder-tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 28px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  background: #1c1c22;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  z-index: 1;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.folder-back {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #111115;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 0 14px 16px 16px;
+  z-index: 1;
+  overflow: visible;
+  transition: border-color 0.3s ease;
+}
+
+.folder-sheet {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 82%;
+  border-radius: 10px;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.folder-sheet-1 {
+  top: 8px;
+  background: #1f1f26;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.folder-sheet-2 {
+  top: 14px;
+  background: #272730;
+  border: 1px solid rgba(250, 204, 21, 0.22);
+}
+
+.folder-front {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  border-radius: 14px 14px 16px 16px;
+  background: linear-gradient(165deg, #1b1b22 0%, #101014 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+  transform-origin: bottom center;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.folder-trigger:hover .folder-front,
+.folder-trigger:focus-visible .folder-front {
+  transform: rotateX(-16deg) translateY(2px);
+  border-color: rgba(250, 204, 21, 0.56);
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.8),
+    0 0 26px rgba(250, 204, 21, 0.14);
+}
+
+.folder-trigger:hover .folder-tab,
+.folder-trigger:focus-visible .folder-tab {
+  border-color: rgba(250, 204, 21, 0.45);
+  color: var(--solar-yellow);
+}
+
+.folder-trigger:hover .folder-back,
+.folder-trigger:focus-visible .folder-back {
+  border-color: rgba(250, 204, 21, 0.35);
+}
+
+.folder-trigger:hover .folder-sheet-1,
+.folder-trigger:focus-visible .folder-sheet-1 {
+  transform: translateY(-20px) rotate(-2deg);
+}
+
+.folder-trigger:hover .folder-sheet-2,
+.folder-trigger:focus-visible .folder-sheet-2 {
+  transform: translateY(-13px) rotate(1.5deg);
+  border-color: rgba(250, 204, 21, 0.48);
+}
+
+#projectModal > div {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* =========================================================
+   Step 4: 4-Node Sinusoidal Timeline
+   ========================================================= */
+.timeline-node {
+  transition: transform 0.25s ease;
+}
+
+.timeline-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: timelinePulse 2.4s ease-out infinite;
+}
+
+@keyframes timelinePulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  75%, 100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.timeline-card-active {
+  border-color: rgba(250, 204, 21, 0.48);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(250, 204, 21, 0.1);
+}
+
+.timeline-badge-active {
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: var(--solar-yellow);
+  font-weight: 600;
+}
+
+.timeline-badge-intern {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fafafa;
+}
+
+.timeline-badge-muted {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a1a1aa;
+}
+
+@media (max-width: 1023px) {
+  .timeline-mobile-track {
+    position: relative;
+  }
+}
+
+/* =========================================================
+   Step 5: Animated Developer Studio Footer
+   ========================================================= */
+.dev-footer-stage {
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.78),
+    0 0 36px rgba(250, 204, 21, 0.1);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dev-footer-stage:hover {
+  border-color: rgba(250, 204, 21, 0.65);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.88),
+    0 0 46px rgba(250, 204, 21, 0.2);
+}
+
+#footerDevVideo {
+  filter: contrast(1.03) saturate(1.04);
+}
+
+/* =========================================================
+   Step 6: Floating Portfolio RAG Chatbot + Animated Launcher
+   ========================================================= */
+#ragMessages {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(250, 204, 21, 0.35) transparent;
+}
+
+#ragMessages::-webkit-scrollbar {
+  width: 5px;
+}
+
+#ragMessages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#ragMessages::-webkit-scrollbar-thumb {
+  background: rgba(250, 204, 21, 0.3);
+  border-radius: 9999px;
+}
+
+.rag-msg-bot {
+  width: fit-content;
+  margin-right: auto;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.rag-msg-user {
+  width: fit-content;
+  margin-left: auto;
+  background: rgba(250, 204, 21, 0.13);
+  border: 1px solid rgba(250, 204, 21, 0.38);
+  color: #fafafa;
+}
+
+.rag-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d4d4d8;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.rag-chip:hover {
+  border-color: rgba(250, 204, 21, 0.58);
+  color: var(--solar-yellow);
+  background: rgba(250, 204, 21, 0.08);
+}
+
+/* Animated & Draggable Chatbot Launcher */
+.bot-fab {
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bot-fab-float {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  animation: botFloat 3.1s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.bot-fab:hover .bot-fab-float {
+  transform: scale(1.07) rotate(-4deg);
+}
+
+.bot-fab.is-dragging {
+  cursor: grabbing;
+}
+
+.bot-fab.is-dragging .bot-fab-float {
+  animation: none;
+  transform: scale(1.08);
+}
+
+.bot-fab-core {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 20%, #232329 0%, #101014 75%);
+  border: 1.5px solid rgba(250, 204, 21, 0.58);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.72),
+    0 0 22px rgba(250, 204, 21, 0.2);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bot-fab:hover .bot-fab-core,
+.bot-fab.is-dragging .bot-fab-core {
+  border-color: var(--solar-yellow);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(250, 204, 21, 0.36);
+}
+
+.bot-pulse-ring {
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  pointer-events: none;
+  animation: botPulseRing 2.6s ease-out infinite;
+}
+
+.bot-online-pip {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 3;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #22c55e;
+  border: 2px solid var(--bg-obsidian);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+}
+
+.bot-antenna-dot,
+.bot-chest-dot {
+  animation: botGlowPulse 1.8s ease-in-out infinite;
+}
+
+.bot-eyes-look {
+  transform: translate(var(--eye-x, 0px), var(--eye-y, 0px));
+  transition: transform 0.08s linear;
+}
+
+.bot-eyes-blink {
+  transform-origin: 32px 27.75px;
+  animation: botBlink 4.2s infinite;
+}
+
+/* Slide-out Hover Label Pill */
+.bot-fab-label {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(15, 15, 19, 0.94);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.62);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.bot-fab:hover .bot-fab-label,
+.bot-fab:focus-visible .bot-fab-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.bot-fab.is-dragging .bot-fab-label {
+  opacity: 0;
+}
+
+/* Flip label to the right if dragged onto the left half of the screen */
+.bot-fab.is-left-side .bot-fab-label {
+  right: auto;
+  left: calc(100% + 12px);
+  transform: translateY(-50%) translateX(-8px);
+}
+
+.bot-fab.is-left-side:hover .bot-fab-label,
+.bot-fab.is-left-side:focus-visible .bot-fab-label {
+  transform: translateY(-50%) translateX(0);
+}
+
+@keyframes botFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes botPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70%, 100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes botGlowPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes botBlink {
+  0%, 44%, 48%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 96% {
+    transform: scaleY(0.12);
+  }
+}
+
+/* Global Motion OFF & OS Reduced Motion */
+body.motion-paused .timeline-pulse-ring,
+body.motion-paused .bot-fab-float,
+body.motion-paused .bot-pulse-ring,
+body.motion-paused .bot-antenna-dot,
+body.motion-paused .bot-chest-dot,
+body.motion-paused .bot-eyes-blink,
+body.motion-paused .animate-pulse {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .timeline-pulse-ring,
+  .bot-fab-float,
+  .bot-pulse-ring,
+  .bot-antenna-dot,
+  .bot-chest-dot,
+  .bot-eyes-blink {
+    animation: none;
+  }
+}

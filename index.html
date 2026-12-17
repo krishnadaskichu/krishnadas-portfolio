@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishnadas Panicker — AI Engineer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23FACC15'/></svg>" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-[#FACC15] selection:text-black">
+
+  <!-- Top Navigation Bar -->
+  <header class="fixed top-5 inset-x-0 z-50 px-4 sm:px-8 flex items-center justify-between pointer-events-none">
+    <!-- Left / Center Floating Pill -->
+    <nav class="glass-pill pointer-events-auto rounded-full px-4 py-2 flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-mono-tech">
+      <a href="#home" class="flex items-center gap-2 text-white font-semibold tracking-tight">
+        <span class="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse"></span>
+        <span>Krishnadas</span>
+      </a>
+      <div class="hidden md:flex items-center gap-5 text-zinc-400">
+        <a href="#home" class="hover:text-white transition">Home</a>
+        <a href="#skills" class="hover:text-white transition">Skills</a>
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#timeline" class="hover:text-white transition">Timeline</a>
+      </div>
+      <div class="h-4 w-px bg-white/15 hidden sm:block"></div>
+      <button
+        id="motionToggleBtn"
+        type="button"
+        class="text-[#FACC15] hover:text-yellow-300 transition cursor-pointer"
+        title="Toggle background neural motion"
+      >
+        Motion: ON
+      </button>
+    </nav>
+
+    <!-- Top-Right Contact Icons -->
+    <div class="glass-pill pointer-events-auto rounded-full px-3.5 py-2 flex items-center gap-3.5 text-zinc-300">
+      <a href="mailto:krishnadaspanicker82@gmail.com" aria-label="Email" class="hover:text-[#FACC15] transition" title="Email">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="m3 7 9 6 9-6"></path>
+        </svg>
+      </a>
+      <a href="tel:+918281884477" aria-label="Phone" class="hover:text-[#FACC15] transition" title="+91 8281884477">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.6 2.81.72A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+      </a>
+      <a href="https://github.com/krishnadaskichu" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-[#FACC15] transition" title="GitHub">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/>
+        </svg>
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-[#FACC15] transition" title="LinkedIn">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9Z"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- STEP 1: HERO SECTION -->
+  <section id="home" class="relative min-h-screen flex flex-col justify-center items-center px-4 sm:px-8 pt-28 pb-16 overflow-hidden">
+    <!-- 60fps Interactive Neural Network Canvas -->
+    <canvas id="neuralCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
+
+    <!-- Hero Content -->
+    <div id="heroParallax" class="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
+      <!-- Giant Kinetic Headline -->
+      <h1 class="font-display font-bold uppercase hero-title select-none">
+        <span class="text-zinc-500 font-normal">&lt;</span>
+        <span class="text-white">AI</span>
+        <br />
+        <span class="text-white">ENGINEER</span>
+        <span class="text-zinc-500 font-normal">/&gt;</span>
+      </h1>
+
+      <!-- Overlapping Editorial Ink Crowd Card -->
+      <div class="hero-crowd-card relative -mt-5 sm:-mt-8 w-full max-w-3xl rounded-2xl overflow-hidden bg-[#FAF9F6]">
+        <img
+          src="./assets/Gemini_Generated_Image_8d81de7f4175238d.png"
+          alt="Krishnadas Panicker editorial ink crowd banner"
+          class="w-full h-auto block object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- Bottom Corner Metadata -->
+    <div class="absolute bottom-6 inset-x-6 sm:inset-x-10 z-10 flex items-center justify-between text-xs font-mono-tech text-zinc-400">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#FACC15]"></span>
+        <span>©2026</span>
+      </div>
+      <div class="hidden sm:block tracking-wider text-zinc-400">
+        {{ /AI SYSTEMS &amp; RAG ENGINEERING }}
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: ABOUT & SKILLS (2×2 BENTO GRID) -->
+  <section id="skills" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-24">
+    <!-- Section Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="font-mono-tech text-xs tracking-widest uppercase text-[#FACC15] mb-2">
+          01 // PROFILE &amp; CAPABILITIES
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Engineering &amp; Technical Stack
+        </h2>
+      </div>
+      <div class="meta-pill inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full font-mono-tech text-[11px] tracking-wider uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#FACC15]"></span>
+        <span>Production AI · Backend · Automation</span>
+      </div>
+    </div>
+
+    <!-- Top Wide Horizontal Profile Bento Card -->
+    <div class="bento-card rounded-2xl p-6 sm:p-8 mb-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center gap-7 sm:gap-10">
+        <!-- Monochrome Portrait with Overlay Badges -->
+        <div class="bento-portrait-wrap relative w-full md:w-60 lg:w-64 aspect-square shrink-0 rounded-2xl overflow-hidden bg-zinc-900">
+          <img
+            src="./assets/my.jpeg"
+            alt="Krishnadas Panicker monochrome portrait"
+            class="bento-portrait-img w-full h-full object-cover object-top"
+          />
+          <!-- Top Overlay Pills -->
+          <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2 font-mono-tech text-[10px]">
+            <span class="px-2.5 py-1 rounded-full bg-black/75 text-zinc-200 backdrop-blur-md border border-white/10">
+              PROFILE // KP-2026
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-black/75 text-[#FACC15] backdrop-blur-md border border-[#FACC15]/30 flex items-center gap-1.5 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FACC15]"></span>
+              ACTIVE
+            </span>
+          </div>
+        </div>
+
+        <!-- Bio & Metadata -->
+        <div class="flex-1">
+          <h3 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Krishnadas Panicker
+            <span class="block text-[#FACC15] mt-1">— AI Engineer</span>
+          </h3>
+          <p class="mt-4 text-sm sm:text-base leading-relaxed text-zinc-300 max-w-2xl">
+            Analytical and results-driven AI/ML Engineer skilled in developing LLM-based applications, RAG systems, and
+Computer Vision solutions. Proficient in Python, SQL, Machine Learning, Deep Learning, NLP, Vector
+Databases, YOLO, OpenCV, LangChain, and Hugging Face. Experienced in improving model accuracy, reducing
+hallucinations, optimizing latency, and integrating scalable pipelines for real-time use cases. Strong background in ETL
+pipelines, feature engineering, model evaluation, API integration, and building interactive insights dashboards
+using Power BI. Adept at translating complex data into actionable insights and deploying production-ready AI solutions
+          </p>
+
+          <!-- Metadata Pills -->
+          <div class="mt-6 flex flex-wrap items-center gap-2.5 font-mono-tech text-xs">
+            <span class="meta-pill px-3 py-1.5 rounded-full">Kochi, Kerala</span>
+            <span class="meta-pill px-3 py-1.5 rounded-full">BTech · Computer Science</span>
+            <span class="meta-pill px-3 py-1.5 rounded-full">RAG · AGENTS</span>
+            <a
+              href="https://github.com/krishnadaskichu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="meta-pill px-3 py-1.5 rounded-full hover:border-[#FACC15]/50 hover:text-white transition"
+            >
+              github.com/krishnadaskichu
+              
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+             <!-- Metadata Pills -->
+          <div class="mt-6 flex flex-wrap items-center gap-2.5 font-mono-tech text-xs">
+            <span class="meta-pill px-3 py-1.5 rounded-full">Kochi, Kerala</span>
+            <span class="meta-pill px-3 py-1.5 rounded-full">RAG · AGENTS</span>
+            <a
+              href="https://github.com/krishnadaskichu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="meta-pill px-3 py-1.5 rounded-full hover:border-[#FACC15]/50 hover:text-white transition"
+            >
+              github.com/krishnadaskichu
+            </a>
+            <a
+              href="./assets/Krishnadas_Panicker_Resume.pdf"
+              download="Krishnadas_Panicker_Resume.pdf"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FACC15] text-black font-semibold hover:bg-yellow-300 transition"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+    <!-- Bottom 2×2 Skills Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- 01: AI, LLMs & Retrieval -->
+      <div class="bento-card rounded-2xl p-6 flex flex-col">
+        <span class="step-index-badge self-start font-mono-tech text-xs px-2.5 py-1 rounded-md mb-4">
+          01
+        </span>
+        <h3 class="font-display text-xl font-bold text-white mb-5">
+          AI, LLMs &amp; Retrieval
+        </h3>
+        <div class="flex flex-wrap gap-2 text-xs font-mono-tech">
+          <span class="skill-pill px-3 py-1.5 rounded-full">Claude</span>
+          <span class="skill-pill-flagship px-3 py-1.5 rounded-full">Google Gemini API</span>
+          <span class="skill-pill-flagship px-3 py-1.5 rounded-full">RAG Pipelines</span>
+          <span class="skill-pill-flagship px-3 py-1.5 rounded-full">FAISS</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Sentence Transformers</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Prompt Engineering</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">AI Guardrails</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">PyTorch</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">NLP &amp; OCR</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Semantic Search</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Voice AI &amp; Speech Pipelines</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Machine Learning</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Feature Engineering</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">LLM Evaluation</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Tool Calling / AI Agents</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">TF-IDF &amp; Cosine Similarity</span>
+        </div>
+      </div>
+
+      <!-- 02: Backend & Automation -->
+      <div class="bento-card rounded-2xl p-6 flex flex-col">
+        <span class="step-index-badge self-start font-mono-tech text-xs px-2.5 py-1 rounded-md mb-4">
+          02
+        </span>
+        <h3 class="font-display text-xl font-bold text-white mb-5">
+          Backend &amp; Automation
+        </h3>
+        <div class="flex flex-wrap gap-2 text-xs font-mono-tech">
+          <span class="skill-pill-flagship px-3 py-1.5 rounded-full">Python</span>
+          <span class="skill-pill-flagship px-3 py-1.5 rounded-full">FastAPI</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Uvicorn</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">WebSockets</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">SQLAlchemy</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Alembic</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Exotel Telephony</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">WhatsApp Cloud API</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Google Apps Script</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">REST APIs &amp; Webhooks</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Pydantic</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Puppeteer</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Google Workspace APIs</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Geolocation &amp; Maps</span>
+        </div>
+      </div>
+
+      <!-- 03: Tools, Databases & Cloud -->
+      <div class="bento-card rounded-2xl p-6 flex flex-col">
+        <span class="step-index-badge self-start font-mono-tech text-xs px-2.5 py-1 rounded-md mb-4">
+          03
+        </span>
+        <h3 class="font-display text-xl font-bold text-white mb-5">
+          Tools, Databases &amp; Cloud
+        </h3>
+        <div class="flex flex-wrap gap-2 text-xs font-mono-tech">
+          <span class="skill-pill-flagship px-3 py-1.5 rounded-full">AWS (EC2 / ECR / RDS / App Runner)</span>
+          <span class="skill-pill-flagship px-3 py-1.5 rounded-full">PostgreSQL</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">MySQL</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">SQLite</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Supabase</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">SQL</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Docker</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Render</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Netlify</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">DigitalOcean</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Google AI Studio</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Git &amp; GitHub</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Power BI</span>
+        </div>
+      </div>
+
+      <!-- 04: Frontend & UI -->
+      <div class="bento-card rounded-2xl p-6 flex flex-col">
+        <span class="step-index-badge self-start font-mono-tech text-xs px-2.5 py-1 rounded-md mb-4">
+          04
+        </span>
+        <h3 class="font-display text-xl font-bold text-white mb-5">
+          Frontend &amp; UI
+        </h3>
+        <div class="flex flex-wrap gap-2 text-xs font-mono-tech">
+          <span class="skill-pill-flagship px-3 py-1.5 rounded-full">JavaScript</span>
+          <span class="skill-pill-flagship px-3 py-1.5 rounded-full">Tailwind CSS</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">HTML5</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">CSS3</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">Responsive Design</span>
+          <span class="skill-pill px-3 py-1.5 rounded-full">SVG Animations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: 3D SKEUOMORPHIC PROJECT FOLDERS -->
+  <section id="projects" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-24">
+    <!-- Section Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div>
+        <p class="font-mono-tech text-xs tracking-widest uppercase text-[#FACC15] mb-2">
+          02 // SELECTED SYSTEMS
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Flagship AI Architecture
+        </h2>
+      </div>
+      <p class="font-mono-tech text-xs text-zinc-400">
+        CLICK ANY FOLDER TO INSPECT ARCHITECTURE
+      </p>
+    </div>
+
+    <!-- 4 Interactive 3D Folders Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+
+      <!-- Folder 1: ATS Smart Screen -->
+      <button
+        type="button"
+        class="folder-trigger text-left group cursor-pointer focus:outline-none"
+        data-project="ats"
+      >
+        <div class="folder-3d">
+          <div class="folder-tab font-mono-tech text-[10px] tracking-wider text-zinc-300">
+            01 // RAG-ATS
+          </div>
+          <div class="folder-back">
+            <div class="folder-sheet folder-sheet-1"></div>
+            <div class="folder-sheet folder-sheet-2"></div>
+          </div>
+          <div class="folder-front p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
+              <span class="font-mono-tech text-[10px] text-zinc-400">V3.0</span>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white group-hover:text-[#FACC15] transition">
+                ATS Smart Screen
+              </h3>
+              <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+                Semantic resume ranking prioritizing hiring manager prompts via FAISS &amp; Gemini.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-zinc-400">
+              <span>FASTAPI · FAISS</span>
+              <span class="text-[#FACC15]">OPEN →</span>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Folder 2: Outbound AI Caller -->
+      <button
+        type="button"
+        class="folder-trigger text-left group cursor-pointer focus:outline-none"
+        data-project="caller"
+      >
+        <div class="folder-3d">
+          <div class="folder-tab font-mono-tech text-[10px] tracking-wider text-zinc-300">
+            02 // VOICE-AI
+          </div>
+          <div class="folder-back">
+            <div class="folder-sheet folder-sheet-1"></div>
+            <div class="folder-sheet folder-sheet-2"></div>
+          </div>
+          <div class="folder-front p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
+              <span class="font-mono-tech text-[10px] text-zinc-400">EXOTEL</span>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white group-hover:text-[#FACC15] transition">
+                Outbound AI Caller
+              </h3>
+              <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+                Automated candidate screening caller extracting CTC &amp; notice period to Sheets.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-zinc-400">
+              <span>PYTHON · OCR</span>
+              <span class="text-[#FACC15]">OPEN →</span>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Folder 3: AI Interview Pipeline -->
+      <button
+        type="button"
+        class="folder-trigger text-left group cursor-pointer focus:outline-none"
+        data-project="interview"
+      >
+        <div class="folder-3d">
+          <div class="folder-tab font-mono-tech text-[10px] tracking-wider text-zinc-300">
+            03 // EVAL-PIPE
+          </div>
+          <div class="folder-back">
+            <div class="folder-sheet folder-sheet-1"></div>
+            <div class="folder-sheet folder-sheet-2"></div>
+          </div>
+          <div class="folder-front p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
+              <span class="font-mono-tech text-[10px] text-zinc-400">GAS + LLM</span>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white group-hover:text-[#FACC15] transition">
+                AI Interview Pipeline
+              </h3>
+              <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+                Multi-tab automated interview scoring &amp; evaluation engine powered by Gemini.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-zinc-400">
+              <span>GEMINI · SHEETS</span>
+              <span class="text-[#FACC15]">OPEN →</span>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Folder 4: JARVIS-OS Assistant -->
+      <button
+        type="button"
+        class="folder-trigger text-left group cursor-pointer focus:outline-none"
+        data-project="jarvis"
+      >
+        <div class="folder-3d">
+          <div class="folder-tab font-mono-tech text-[10px] tracking-wider text-zinc-300">
+            04 // DESKTOP-OS
+          </div>
+          <div class="folder-back">
+            <div class="folder-sheet folder-sheet-1"></div>
+            <div class="folder-sheet folder-sheet-2"></div>
+          </div>
+          <div class="folder-front p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
+              <span class="font-mono-tech text-[10px] text-zinc-400">HUD + WS</span>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-white group-hover:text-[#FACC15] transition">
+                JARVIS-OS Assistant
+              </h3>
+              <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+                Voice-activated Windows desktop AI with wake-word HUD and SQLite 2-tier memory.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-zinc-400">
+              <span>WEBSOCKETS · SQLITE</span>
+              <span class="text-[#FACC15]">OPEN →</span>
+            </div>
+          </div>
+        </div>
+      </button>
+
+    </div>
+
+    <!-- Live Production Systems Bar -->
+    <div class="mt-10 bento-card rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 font-mono-tech text-xs text-[#FACC15] uppercase tracking-wider shrink-0">
+          <span class="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse"></span>
+          <span>Live Production Systems</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 md:pl-6 md:border-l border-white/10">
+          <div>
+            <p class="text-sm font-semibold text-white">WhatsApp Leave Management</p>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              FastAPI + Google Sheets automation tracking 68 staff across Acquarius Capstorm, Brillen.de, Remote Optometrist &amp; Resonate.
+            </p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-white">Brillen.de Store Locator</p>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              Interactive Germany branch locator with postal/city search, custom radius filtering, click-to-call &amp; Google Maps routing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Architecture Modal -->
+  <div id="projectModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-[#141418] border border-white/15 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <div>
+          <p id="modalTag" class="font-mono-tech text-[11px] uppercase tracking-widest text-[#FACC15]"></p>
+          <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5"></h3>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-full border border-white/15 text-zinc-300 hover:text-white hover:border-[#FACC15] transition flex items-center justify-center cursor-pointer"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5">
+        <!-- Animated SVG Architecture Diagram Container -->
+        <div id="modalDiagram" class="rounded-xl bg-[#09090B] border border-white/10 p-4 overflow-x-auto"></div>
+
+        <p id="modalSummary" class="text-sm leading-relaxed text-zinc-300"></p>
+
+        <!-- Key Highlights -->
+        <ul id="modalHighlights" class="space-y-2 text-xs sm:text-sm text-zinc-300 font-mono-tech"></ul>
+
+        <!-- Stack Pills -->
+        <div id="modalStack" class="flex flex-wrap gap-2 pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: 4-NODE SINUSOIDAL TIMELINE -->
+  <section id="timeline" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-24">
+    <!-- Section Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+      <div>
+        <p class="font-mono-tech text-xs tracking-widest uppercase text-[#FACC15] mb-2">
+          03 // TRAJECTORY
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Experience &amp; Education
+        </h2>
+      </div>
+      <p class="font-mono-tech text-xs text-zinc-400">
+        FUTURE → PRESENT → FOUNDATION
+      </p>
+    </div>
+
+    <!-- Desktop Sinusoidal Wave SVG -->
+    <div class="hidden lg:block relative w-full h-36 mb-8 select-none">
+      <svg
+        id="timelineWaveSvg"
+        viewBox="0 0 1200 140"
+        class="w-full h-full overflow-visible"
+        fill="none"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Subtle background guide track -->
+        <path
+          d="M 20 80 C 120 20, 220 20, 320 80 C 420 140, 520 140, 620 80 C 720 20, 820 20, 920 80 C 1020 140, 1120 110, 1180 65"
+          stroke="rgba(255,255,255,0.1)"
+          stroke-width="1.5"
+        />
+
+        <!-- Animated scroll-drawn foreground wave -->
+        <path
+          id="timelineWavePath"
+          d="M 20 80 C 120 20, 220 20, 320 80 C 420 140, 520 140, 620 80 C 720 20, 820 20, 920 80 C 1020 140, 1120 110, 1180 65"
+          stroke="rgba(255,255,255,0.75)"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+
+        <!-- 4 Dynamic Nodes positioned along the curve by js/timeline.js -->
+        <g id="waveNode0" class="timeline-node">
+          <circle r="8" fill="#09090B" stroke="#FAFAFA" stroke-width="2" />
+          <circle r="2.5" fill="#FAFAFA" />
+        </g>
+
+        <!-- Active / Current Role Node (Acquarius Capstorm) -->
+        <g id="waveNode1" class="timeline-node">
+          <circle r="16" fill="rgba(250, 204, 21, 0.16)" class="timeline-pulse-ring" />
+          <circle r="9.5" fill="#09090B" stroke="#FACC15" stroke-width="2.5" filter="url(#goldGlow)" />
+          <circle r="3" fill="#FACC15" />
+        </g>
+
+        <g id="waveNode2" class="timeline-node">
+          <circle r="8" fill="#09090B" stroke="#FAFAFA" stroke-width="2" />
+          <circle r="2.5" fill="#FAFAFA" />
+        </g>
+
+        <g id="waveNode3" class="timeline-node">
+          <circle r="8" fill="#09090B" stroke="#FAFAFA" stroke-width="2" />
+          <circle r="2.5" fill="#FAFAFA" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- 4 Timeline Cards (Left-to-Right: MBA -> Acquarius -> TOTOYS -> Luminar) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 timeline-mobile-track">
+
+      <!-- 1. MBA in Data Science -->
+      <article class="timeline-card bento-card rounded-2xl p-6 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="timeline-badge-muted font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md">
+            UPCOMING
+          </span>
+        </div>
+        <p class="font-mono-tech text-xs text-zinc-400 mb-2">2027 – 2029</p>
+        <h3 class="font-display text-lg font-bold text-white leading-snug">
+          MBA in Data Science
+        </h3>
+        <p class="font-mono-tech text-[11px] text-zinc-300 mt-1.5">
+            Amity University · Noida,Uttar Pradesh
+        </p>
+        <p class="mt-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          Advancing enterprise AI strategy, data leadership, and large-scale ML systems.
+        </p>
+      </article>
+
+      <!-- 2. Acquarius Capstorm Limited (Current Role) -->
+      <article class="timeline-card timeline-card-active bento-card rounded-2xl p-6 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="timeline-badge-active font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md">
+            CURRENT ROLE
+          </span>
+        </div>
+        <p class="font-mono-tech text-xs text-[#FACC15] mb-2">June 2026 – Present</p>
+        <h3 class="font-display text-lg font-bold text-white leading-snug">
+          AI Developer
+        </h3>
+        <p class="font-mono-tech text-[11px] text-zinc-300 mt-1.5">
+          Acquarius Capstorm Limited · Kochi
+        </p>
+        <p class="mt-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          Building production RAG screening systems, Exotel voice callers, AI interview evaluation pipelines, and WhatsApp leave automation for 68 staff.
+        </p>
+      </article>
+
+      <!-- 3. TOTOYS AI Pvt Ltd (Internship) -->
+      <article class="timeline-card bento-card rounded-2xl p-6 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="timeline-badge-intern font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md">
+            INTERNSHIP
+          </span>
+        </div>
+        <p class="font-mono-tech text-xs text-zinc-400 mb-2">Feb 2025 – Aug 2025</p>
+        <h3 class="font-display text-lg font-bold text-white leading-snug">
+          AI-ML Engineer Intern
+        </h3>
+        <p class="font-mono-tech text-[11px] text-zinc-300 mt-1.5">
+          TOTOYS AI Pvt Ltd · Bengaluru
+        </p>
+        <p class="mt-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          Contributed to 3+ ML model pipelines with feature engineering &amp; tuning, achieving an 18–25% baseline accuracy lift and up to 30% error reduction.
+        </p>
+      </article>
+
+      <!-- 4. Luminar Technolab -->
+      <article class="timeline-card bento-card rounded-2xl p-6 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="timeline-badge-muted font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md">
+            COMPLETED
+          </span>
+        </div>
+        <p class="font-mono-tech text-xs text-zinc-400 mb-2">Feb 2024 – Aug 2024</p>
+        <h3 class="font-display text-lg font-bold text-white leading-snug">
+          Python Data Science, ML, AI &amp; Power BI
+        </h3>
+        <p class="font-mono-tech text-[11px] text-zinc-300 mt-1.5">
+          Luminar Technolab · Kochi
+        </p>
+        <p class="mt-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          Hands-on training in Python, Machine Learning, Deep Learning, NLP, and Power BI analytics.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+ <!-- STEP 5: ANIMATED DEVELOPER STUDIO FOOTER -->
+  <footer id="footerCrowd" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 pt-12 pb-28">
+    <!-- Looping Developer Studio Video Stage -->
+    <div class="dev-footer-stage group relative rounded-3xl overflow-hidden bg-[#141418]">
+      <video
+        id="footerDevVideo"
+        class="w-full aspect-[16/9] sm:aspect-[21/9] max-h-[460px] object-cover object-center block select-none cursor-pointer"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="./assets/footer-developer.jpg"
+        aria-label="Animated illustration of Krishnadas working on a laptop in a tech-filled studio"
+      >
+        <source src="./assets/footer-developer.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Subtle Obsidian edge blend so the video sits naturally on the dark page -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/65 via-transparent to-[#09090B]/20"></div>
+      <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 rounded-3xl"></div>
+
+      <!-- Pause indicator badge (visible only when paused) -->
+      <span
+        id="footerVideoBadge"
+        class="pointer-events-none hidden absolute top-4 right-4 px-2.5 py-1 rounded-full bg-black/75 border border-white/15 backdrop-blur-md font-mono-tech text-[10px] tracking-wider uppercase text-zinc-200"
+      >
+        Paused
+      </span>
+    </div>
+
+    <!-- Clean Footer Metadata Bar -->
+    <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-tech text-zinc-400">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
+        <span>© 2026 Krishnadas Panicker · Kochi, Kerala</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-5">
+        <a href="mailto:krishnadaspanicker82@gmail.com" class="hover:text-[#FACC15] transition">
+          krishnadaspanicker82@gmail.com
+        </a>
+        <a href="tel:+918281884477" class="hover:text-[#FACC15] transition">
+          +91 8281884477
+        </a>
+        <a href="https://github.com/krishnadaskichu" target="_blank" rel="noopener noreferrer" class="hover:text-[#FACC15] transition">
+          GitHub
+        </a>
+        <a href="#home" class="text-zinc-300 hover:text-[#FACC15] transition">
+        <a
+          href="./assets/Krishnadas_Panicker_Resume.pdf"
+          download="Krishnadas_Panicker_Resume.pdf"
+          class="text-[#FACC15] hover:text-yellow-300 transition"
+        >
+          Resume ↓
+        </a>
+          Top ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Animated & Draggable Floating Chatbot Launcher -->
+  <button
+    id="ragToggleBtn"
+    type="button"
+    class="bot-fab fixed bottom-5 right-5 z-[90] w-[62px] h-[62px] p-0 bg-transparent border-0 cursor-pointer focus:outline-none"
+    aria-label="Open Krishna's Chatbot"
+    title="Click to chat · Drag to move"
+  >
+    <!-- Hover Label Pill -->
+    <span class="bot-fab-label flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#FACC15]"></span>
+      <span>Ask Krishna’s Bot</span>
+    </span>
+
+    <!-- Bobbing Visual Shell (hit target stays steady while bobbing) -->
+    <span class="bot-fab-float">
+      <span class="bot-pulse-ring" aria-hidden="true"></span>
+      <span class="bot-fab-core">
+        <svg viewBox="0 0 64 64" class="w-10 h-10 overflow-visible" fill="none" aria-hidden="true">
+          <!-- Antenna -->
+          <line x1="32" y1="14" x2="32" y2="6" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="32" cy="5" r="3.2" fill="#FACC15" class="bot-antenna-dot" />
+
+          <!-- Side Ear Pods -->
+          <rect x="8" y="24.5" width="4.5" height="9" rx="2.2" fill="#FACC15" opacity="0.9" />
+          <rect x="51.5" y="24.5" width="4.5" height="9" rx="2.2" fill="#FACC15" opacity="0.9" />
+
+          <!-- Head -->
+          <rect x="13" y="15" width="38" height="28" rx="10" fill="#18181D" stroke="#FAFAFA" stroke-width="2.4" />
+
+          <!-- Dark Visor -->
+          <rect x="18.5" y="20.5" width="27" height="16" rx="5.5" fill="#09090B" />
+
+          <!-- Cursor-Tracking + Blinking Eyes -->
+          <g class="bot-eyes-look">
+            <g class="bot-eyes-blink">
+              <rect x="23" y="24.5" width="5.5" height="6.5" rx="2.75" fill="#FACC15" />
+              <rect x="35.5" y="24.5" width="5.5" height="6.5" rx="2.75" fill="#FACC15" />
+            </g>
+          </g>
+
+          <!-- Minimal Smile -->
+          <path d="M28 33.2 Q32 35.8 36 33.2" stroke="#FACC15" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85" />
+
+          <!-- Mini Torso -->
+          <path d="M22 47 C22 44.5 25 43.5 32 43.5 C39 43.5 42 44.5 42 47 L40 53 C39.5 55.2 37 56.5 32 56.5 C27 56.5 24.5 55.2 24 53 Z" fill="#18181D" stroke="#FAFAFA" stroke-width="2.2" />
+          <circle cx="32" cy="50" r="2.2" fill="#FACC15" class="bot-chest-dot" />
+        </svg>
+      </span>
+      <!-- Online Pip -->
+      <span class="bot-online-pip" aria-hidden="true"></span>
+    </span>
+  </button>
+
+  <!-- RAG Chat Drawer -->
+  <aside
+    id="ragDrawer"
+    class="fixed bottom-20 right-4 sm:right-6 z-[95] hidden w-[calc(100vw-2rem)] sm:w-[410px] max-h-[82vh] flex-col rounded-2xl bg-[#141418] border border-white/15 shadow-2xl overflow-hidden"
+  >
+    <!-- Drawer Header -->
+    <div class="px-4 py-3.5 bg-[#09090B] border-b border-white/10 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
+        <div>
+          <h3 class="font-display text-sm font-bold text-white leading-none">
+            Krishna’s Chatbot
+          </h3>
+          <p class="font-mono-tech text-[10px] text-zinc-400 mt-1">
+            TF-IDF COSINE RETRIEVAL · GROUNDED
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          id="inspectorToggleBtn"
+          type="button"
+          class="px-2.5 py-1 rounded-md font-mono-tech text-[10px] border border-white/15 text-zinc-300 hover:border-[#FACC15] hover:text-[#FACC15] transition cursor-pointer"
+          title="Inspect retrieved vector chunks & similarity scores"
+        >
+          Vectors
+        </button>
+        <button
+          id="ragCloseBtn"
+          type="button"
+          class="w-7 h-7 rounded-full border border-white/15 text-zinc-400 hover:text-white transition flex items-center justify-center text-xs cursor-pointer"
+          aria-label="Close chat"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Vector Inspector Panel -->
+    <div id="vectorInspectorPanel" class="hidden px-4 py-3 bg-[#09090B] border-b border-[#FACC15]/30 text-[11px] font-mono-tech space-y-2.5">
+      <div class="flex items-center justify-between text-[#FACC15]">
+        <span>VECTOR INSPECTOR // TOP-K CHUNKS</span>
+        <span id="ragModeBadge" class="text-[10px] text-zinc-400">AUTO (PROXY / TF-IDF)</span>
+      </div>
+      <div id="vectorChunksList" class="space-y-1.5 text-zinc-300">
+        <p class="text-zinc-500">Ask a question to inspect cosine similarity scores.</p>
+      </div>
+      <div class="pt-2 border-t border-white/10 flex items-center gap-2">
+        <input
+          id="geminiKeyInput"
+          type="password"
+          placeholder="Optional Gemini API Key (for LLM synthesis)"
+          class="flex-1 bg-[#141418] border border-white/10 rounded px-2.5 py-1 text-[10px] text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-[#FACC15]"
+        />
+        <button
+          id="saveGeminiKeyBtn"
+          type="button"
+          class="px-2.5 py-1 rounded bg-[#FACC15] text-black font-semibold text-[10px] cursor-pointer hover:bg-yellow-300 transition"
+        >
+          Save
+        </button>
+      </div>
+    </div>
+
+    <!-- Messages Feed -->
+    <div id="ragMessages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm min-h-[240px] max-h-[44vh]">
+      <div class="rag-msg-bot rounded-xl p-3.5 text-zinc-200 leading-relaxed">
+        Hi! I’m <span class="text-[#FACC15] font-medium">Krishna’s chatbot</span>. Let me know what you want to know about Krishna.
+      </div>
+    </div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="px-3.5 py-2.5 border-t border-white/10 bg-[#0d0d10] flex flex-wrap gap-1.5">
+      <button type="button" class="rag-chip font-mono-tech text-[10px] px-2.5 py-1 rounded-full" data-q="Give me a self introduction of Krishnadas Panicker">
+        Self Introduction
+      </button>
+      <button type="button" class="rag-chip font-mono-tech text-[10px] px-2.5 py-1 rounded-full" data-q="What is Krishna currently working on?">
+        Current Role
+      </button>
+      <button type="button" class="rag-chip font-mono-tech text-[10px] px-2.5 py-1 rounded-full" data-q="Tell me about Krishna's flagship AI projects">
+        Flagship Projects
+      </button>
+      <button type="button" class="rag-chip font-mono-tech text-[10px] px-2.5 py-1 rounded-full" data-q="What is Krishna's core tech stack and skills?">
+        Tech Stack
+      </button>
+      <button type="button" class="rag-chip font-mono-tech text-[10px] px-2.5 py-1 rounded-full" data-q="How can I contact Krishna?">
+        Contact
+      </button>
+    </div>
+
+    <!-- Input Bar -->
+    <form id="ragForm" class="p-3 bg-[#09090B] border-t border-white/10 flex items-center gap-2">
+      <input
+        id="ragInput"
+        type="text"
+        placeholder="Ask anything about Krishna..."
+        class="flex-1 bg-[#141418] border border-white/10 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#FACC15]"
+        autocomplete="off"
+      />
+      <button
+        type="submit"
+        class="px-3.5 py-2 rounded-xl bg-[#FACC15] text-black font-mono-tech text-xs font-semibold hover:bg-yellow-300 transition cursor-pointer"
+      >
+        Send
+      </button>
+    </form>
+  </aside>
+
+  <script src="./js/hero.js"></script>
+  <script src="./js/projects.js"></script>
+  <script src="./js/timeline.js"></script>
+  <script src="./js/footer.js"></script>
+  <script src="./js/rag-chat.js"></script>
+</body>
+</html>

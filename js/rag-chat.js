@@ -1,7 +1,7 @@
 /* =========================================================
    Krishnadas Panicker — Portfolio RAG Chatbot
    Persona: "Krishna’s chatbot" (third-person)
-   Backend: FastAPI /api/chat (Gemini 3.5-Flash) + Local Fallback
+   Backend: FastAPI /api/chat + Local Grounded Fallback
    ========================================================= */
 
 (() => {
@@ -15,24 +15,24 @@
       keywords:
         'self introduction introduce yourself intro who are you about bio overview summary profile krishna krishnadas panicker ai developer engineer kochi kerala',
       content:
-        'Krishnadas Panicker is an AI Developer based in Kochi, Kerala, working at Acquarius Capstorm Limited since June 2026. He holds a BTech in Computer Science and builds production RAG pipelines, AI applicant tracking systems, voice AI calling workflows, and HR automation using Python, FastAPI, Gemini, Claude, and FAISS.',
+        'Krishnadas Panicker is an AI Engineer based in Kochi, Kerala, working at Acquarius Capstorm Limited since June 2026. He holds a BTech in Computer Science and builds production RAG pipelines, AI applicant tracking systems, voice AI calling workflows, and Computer Vision solutions using Python, FastAPI, Gemini, Claude, and FAISS.',
       bullets: [
         'AI Developer at Acquarius Capstorm Limited (since June 2026)',
-        'BTech in Computer Science · Planned MBA in Data Science (2027–2029)',
-        'Core focus: RAG, Voice AI, ATS automation, and LLM tooling'
+        'BTech in Computer Science · Planned MBA in Data Science at Amity University (2027–2029)',
+        'Core focus: RAG, Voice AI, ATS automation, and production LLM tooling'
       ]
     },
     {
       id: 'CHUNK-02 // EXPERIENCE',
       title: 'Current Role & Work Experience',
       keywords:
-        'current role experience work job career timeline company where does he work acquarius capstorm supervista brillen.de resonate cx totoys internship whatsapp leave management 68 employees',
+        'current role experience work job career timeline company where does he work working on acquarius capstorm supervista brillen.de resonate cx totoys internship luminar technolab',
       content:
-        'Since June 2026, Krishna has worked as an AI Developer at Acquarius Capstorm Limited, building end-to-end recruitment, HR operations, and client web workflows for SuperVista Group, SuperVista Academy, brillen.de, and Resonate CX. He also built a Python/FastAPI WhatsApp Leave Management backend synced with Google Sheets for 68 employees. Earlier, he completed training at Luminar Technolab (Feb 2024 – Aug 2024) and an internship at TOTOYS.',
+        'Since June 2026, Krishna has worked as an AI Developer at Acquarius Capstorm Limited in Kochi, building recruitment automation, ATS Smart Screen, Exotel voice callers, AI interview evaluation pipelines, and client web workflows for SuperVista Group, SuperVista Academy, brillen.de, and Resonate CX. Previously, he completed an AI-ML Engineer Internship at TOTOYS AI Pvt Ltd in Bengaluru (Feb 2025 – Aug 2025), contributing to 3+ ML model pipelines with an 18–25% accuracy lift, and technical training at Luminar Technolab in Kochi (Feb 2024 – Aug 2024).',
       bullets: [
         'Acquarius Capstorm Limited (June 2026 – Present): AI Developer',
-        'Client Workflows: SuperVista Group, SuperVista Academy, brillen.de, Resonate CX',
-        'Prior: Internship at TOTOYS & Luminar Technolab (Feb 2024 – Aug 2024)'
+        'TOTOYS AI Pvt Ltd, Bengaluru (Feb 2025 – Aug 2025): AI-ML Engineer Intern',
+        'Luminar Technolab, Kochi (Feb 2024 – Aug 2024): Python Data Science, ML, AI & Power BI'
       ]
     },
     {
@@ -41,11 +41,11 @@
       keywords:
         'flagship projects projects portfolio built showcase best work main projects apps systems what has he built',
       content:
-        'Krishna’s flagship projects include: (1) ATS Smart Screen — a full-stack AI Applicant Tracking System where hiring-manager prompts override the job description during semantic ranking; (2) Outbound AI Screening Caller (Resonate CX) — automated Exotel + Google Speech + WhatsApp calling with OCR phone extraction from resumes; (3) JARVIS-OS — a local Windows voice assistant with "Hey Jarvis" wake-word tool execution; and (4) the brillen.de Store Locator and WhatsApp Leave Management backend (68 staff).',
+        'Krishna’s flagship projects include: (1) ATS Smart Screen — a full-stack AI Applicant Tracking System where hiring-manager prompts override the JD during semantic ranking; (2) Outbound AI Screening Caller (Resonate CX) — automated Exotel + Google Speech + WhatsApp calling with OCR phone extraction; (3) AI Interview Pipeline — automated 100-point rubric evaluation powered by Gemini & Sheets; (4) JARVIS-OS — a local Windows voice assistant with wake-word HUD and SQLite memory; plus the WhatsApp Leave Management backend (68 staff) and brillen.de Store Locator.',
       bullets: [
         'ATS Smart Screen: FastAPI, Gemini, Sentence Transformers & FAISS',
-        'Outbound AI Screening Caller: Exotel, Google Speech, WhatsApp Cloud API & OCR',
-        'JARVIS-OS: FastAPI, WebSockets, SQLite & Gemini wake-word desktop assistant'
+        'Outbound AI Caller: Exotel, Google Speech, WhatsApp Cloud API & OCR',
+        'AI Interview Pipeline & JARVIS-OS: Gemini evaluation & wake-word desktop agent'
       ]
     },
     {
@@ -54,10 +54,10 @@
       keywords:
         'ats smart screen applicant tracking system resume screening fastapi sqlalchemy alembic mysql postgresql supabase gemini sentence transformers faiss hiring manager prompt jd',
       content:
-        'ATS Smart Screen is a full-stack AI Applicant Tracking System built with FastAPI, HTML5/CSS3/Vanilla JS, MySQL/PostgreSQL (Supabase), SQLAlchemy, Alembic, Google Gemini, Sentence Transformers, and FAISS. A key feature lets hiring managers enter a custom prompt that takes first priority over the uploaded job description when ranking candidates.',
+        'ATS Smart Screen is a full-stack AI Applicant Tracking System built with FastAPI, HTML5/CSS3/Vanilla JS, MySQL/PostgreSQL (Supabase), SQLAlchemy, Alembic, Google Gemini, Sentence Transformers, and FAISS. Hiring managers can enter a custom prompt that takes 1st priority over the uploaded job description when ranking candidates.',
       bullets: [
         'Stack: FastAPI, SQLAlchemy, Alembic, MySQL/Supabase, Gemini, Sentence Transformers, FAISS',
-        'Priority ranking: Hiring manager custom prompt overrides standard JD criteria',
+        '1st priority: Hiring manager custom prompt · 2nd priority: Job description',
         'End-to-end resume parsing, semantic scoring, and recruiter dashboard'
       ]
     },
@@ -65,52 +65,52 @@
       id: 'CHUNK-05 // VOICE-AI-CALLER',
       title: 'Outbound AI Screening Caller (Resonate CX Calling AI)',
       keywords:
-        'voice ai caller outbound calling resonate cx exotel telephony speech pipeline whatsapp cloud api ocr phone extraction screening interview automation',
+        'voice ai caller outbound calling resonate cx exotel telephony speech pipeline whatsapp cloud api ocr phone extraction screening interview automation google drive ctc notice period',
       content:
-        'Krishna built an automated AI candidate screening voice system for Resonate CX integrating Exotel telephony APIs, Google speech pipelines, Meta WhatsApp Cloud API follow-ups, and Google Sheets. The backend downloads candidate resumes from Google Drive links, runs OCR and text parsing to extract phone numbers, triggers automated screening calls, and logs follow-ups.',
+        'Krishna built an automated AI candidate screening voice system for Resonate CX integrating Exotel telephony APIs, Google speech pipelines, Meta WhatsApp Cloud API follow-ups, and Google Sheets. The backend downloads resumes from Google Drive links, runs OCR and text parsing to extract phone numbers, triggers automated screening calls, and logs CTC and notice period back to Sheets.',
       bullets: [
-        'Integrations: Exotel Telephony, Google Speech Pipelines, Meta WhatsApp Cloud API',
+        'Integrations: Exotel Telephony, Google Speech Pipelines, Meta WhatsApp Cloud API, Sheets',
         'Automated Google Drive resume download + OCR phone extraction',
-        'End-to-end screening calls with WhatsApp follow-up workflows'
+        'Captures screening answers, CTC, and notice period automatically'
       ]
     },
     {
-      id: 'CHUNK-06 // JARVIS-OS',
-      title: 'JARVIS-OS Desktop Assistant & Automation Suite',
+      id: 'CHUNK-06 // JARVIS-OS-AND-OPS',
+      title: 'JARVIS-OS, WhatsApp Leave Backend & brillen.de Store Locator',
       keywords:
-        'jarvis os voice assistant desktop windows websocket sqlite wake word hey jarvis automation apps script linkedin auto resume downloader puppeteer brillen store locator',
+        'jarvis os voice assistant desktop windows websocket sqlite wake word hey jarvis whatsapp leave management 68 employees sick leave carry forward apl brillen.de store locator germany linkedin auto resume downloader apps script',
       content:
-        'JARVIS-OS is a local voice-activated Windows desktop AI assistant built with FastAPI, WebSockets, SQLite memory, and Google Gemini, featuring wake-word activation ("Hey Jarvis") and system tool execution. Krishna also built the brillen.de Store Locator web app (Germany), linkedin-auto-resume-downloader on GitHub, and a suite of Google Apps Script HR automations (mail merges, payslip emailing, QR attendance, and resume syncing).',
+        'JARVIS-OS is a local voice-activated Windows desktop AI assistant built with FastAPI, WebSockets, SQLite 2-tier memory, and Gemini with wake-word activation ("Hey Jarvis"). Krishna also built a FastAPI + Google Sheets WhatsApp Leave Management backend tracking 68 staff (enforcing Sick Leave -> Carry Forward -> APL financial-year order), the interactive brillen.de Store Locator for Germany, linkedin-auto-resume-downloader on GitHub, and Google Apps Script HR automations.',
       bullets: [
         'JARVIS-OS: FastAPI, WebSockets, SQLite, Gemini, "Hey Jarvis" wake word',
-        'brillen.de Store Locator: Search, radius filtering, click-to-call, Maps redirects',
-        'HR Automations: LinkedIn bulk resume downloader & Google Apps Script suite'
+        'WhatsApp Leave Backend: 68 staff synced with Google Sheets & FY leave rules',
+        'brillen.de Store Locator & HR Scripts: Radius search, click-to-call & bulk resume sync'
       ]
     },
     {
       id: 'CHUNK-07 // TECH-STACK',
       title: 'Technical Stack, Cloud, Databases & Frontend',
       keywords:
-        'tech stack skills tools languages python fastapi uvicorn pydantic rest api webhooks puppeteer gemini anthropic claude rag faiss pytorch ocr voice speech machine learning feature engineering llm evaluation tool calling agents tf-idf cosine similarity aws ec2 rds ecr app runner docker sql postgresql mysql sqlite supabase render digitalocean netlify google ai studio power bi git github html css javascript tailwind responsive svg frontend ui',
+        'tech stack skills core tools languages python sql random forest svc knn decision tree gaussiannb cnns transformers gemini claude llms embeddings sentence transformers rag lora peft prompt engineering pytorch tensorflow hugging face transformers langchain ner text classification tokenization hyperparameter tuning benchmarks cross-validation precision recall f1-score auc latency monitoring faiss pinecone chromadb weaviate postgresql mysql sqlite supabase fastapi flask restful apis microservices docker kubernetes ci/cd github actions yolo opencv image processing object detection tracking pandas numpy matplotlib seaborn etl automation airflow concepts aws azure gcp exotel telephony power bi git github agile scrum html css javascript tailwind responsive svg frontend ui',
       content:
-        'Krishna’s technical stack spans four pillars: (1) AI, LLMs & Retrieval — Google Gemini API, RAG Pipelines, FAISS, Claude, Sentence Transformers, Prompt Engineering, AI Guardrails, PyTorch, NLP & OCR, Semantic Search, Voice AI & Speech Pipelines, Machine Learning, Feature Engineering, LLM Evaluation, Tool Calling / AI Agents, and TF-IDF & Cosine Similarity; (2) Backend & Automation — Python, FastAPI, Uvicorn, WebSockets, SQLAlchemy, Alembic, Exotel Telephony, WhatsApp Cloud API, Google Apps Script, REST APIs & Webhooks, Pydantic, Puppeteer, Google Workspace APIs, and Geolocation & Maps; (3) Tools, Databases & Cloud — AWS (EC2 / ECR / RDS / App Runner), PostgreSQL, MySQL, SQLite, Supabase, SQL, Docker, Render, Netlify, DigitalOcean, Google AI Studio, Git & GitHub, and Power BI; (4) Frontend & UI — JavaScript, Tailwind CSS, HTML5, CSS3, Responsive Design, and SVG Animations.',
+        'Krishna’s technical stack covers: Languages & Core (Python, SQL); Machine Learning & Deep Learning (Random Forest, SVC, KNN, Decision Tree, GaussianNB, CNNs, Transformers); Generative AI & LLMs (Gemini, Claude, LLMs, Embeddings, Sentence Transformers, RAG, LoRA, PEFT, Prompt Engineering); Frameworks & NLP (PyTorch, TensorFlow, Hugging Face Transformers, LangChain, NER, Text Classification, Tokenization); Model Training & Evaluation (Hyperparameter Tuning, Benchmarks, Cross-Validation, Precision, Recall, F1-Score, AUC, Latency Monitoring); Vector & Databases (FAISS, Pinecone, ChromaDB, Weaviate, PostgreSQL, MySQL, SQLite, Supabase); Backend & MLOps (FastAPI, Flask, RESTful APIs, Microservices, Docker, Kubernetes, CI/CD, GitHub Actions); Computer Vision (YOLO, OpenCV, Image Processing, Object Detection, Tracking); and Data, Cloud & Tools (Pandas, NumPy, Matplotlib, Seaborn, ETL Automation, Airflow Concepts, AWS, Azure, GCP, Exotel Telephony, Power BI, Git & GitHub, Agile & SCRUM).',
       bullets: [
-        'AI & Retrieval: Gemini API, Claude, RAG, FAISS, Voice AI, ML, LLM Eval, AI Agents, TF-IDF',
-        'Backend & Automation: Python, FastAPI, Pydantic, REST/Webhooks, Exotel, Puppeteer, Workspace APIs',
-        'Cloud & Frontend: AWS (EC2/ECR/RDS/App Runner), PostgreSQL, Docker, Netlify, JS, Tailwind CSS'
+        'AI, ML & Vision: Gemini, Claude, RAG, LoRA, PEFT, LangChain, Hugging Face, PyTorch, TensorFlow, YOLO, OpenCV',
+        'Evaluation & Data: Cross-Validation, Precision/Recall/F1/AUC, Latency Monitoring, Pandas, NumPy, Airflow',
+        'Backend, Vector & Cloud: FastAPI, Flask, Docker, Kubernetes, CI/CD, GitHub Actions, FAISS, Pinecone, ChromaDB, Weaviate, AWS, Azure, GCP'
       ]
     },
     {
       id: 'CHUNK-08 // EDUCATION',
       title: 'Education & Academic Background',
       keywords:
-        'education degree btech b.tech computer science engineering graduation college mba data science luminar technolab certification training academic qualification',
+        'education degree btech b.tech computer science engineering graduation college mba data science amity university noida luminar technolab certification training academic qualification',
       content:
-        'Krishna holds a BTech in Computer Science. He completed technical training in Python Data Science, Machine Learning, AI, and Power BI at Luminar Technolab in Kakkanad, Kochi (Feb 2024 – Aug 2024), and plans to pursue an MBA in Data Science (2027–2029).',
+        'Krishna holds a BTech in Computer Science. He completed technical training in Python Data Science, Machine Learning, AI, and Power BI at Luminar Technolab in Kakkanad, Kochi (Feb 2024 – Aug 2024), and plans to pursue an MBA in Data Science at Amity University, Noida (2027–2029).',
       bullets: [
         'BTech in Computer Science',
-        'Python Data Science, ML, AI & Power BI (Feb 2024 – Aug 2024) — Luminar Technolab, Kochi',
-        'Planned MBA in Data Science (2027–2029)'
+        'Luminar Technolab, Kochi (Feb 2024 – Aug 2024): Python Data Science, ML, AI & Power BI',
+        'Upcoming: MBA in Data Science — Amity University, Noida (2027–2029)'
       ]
     },
     {
@@ -124,13 +124,27 @@
         'Phone: +91 8281884477',
         'Email: krishnadaspanicker82@gmail.com'
       ]
+    },
+    {
+      id: 'CHUNK-10 // QUICK-FACTS',
+      title: 'Quick Personal & Availability Facts',
+      keywords:
+        'how much experience total experience years of experience months of experience current location where do you live where is he based relocation remote hybrid notice period availability open to work fresher or experienced salary expected ctc languages',
+      content:
+        'Krishna has ~6 months of full-time production AI Developer experience at Acquarius Capstorm Limited (since June 2026), preceded by a 6-month AI-ML Engineer Internship at TOTOYS AI Pvt Ltd in Bengaluru (Feb 2025 – Aug 2025) and hands-on training at Luminar Technolab (Feb 2024 – Aug 2024). He is currently based in Kochi, Kerala, India, and holds a BTech in Computer Science.',
+      bullets: [
+        'Full-time: ~6 months (AI Developer since June 2026)',
+        'Internship: 6 months at TOTOYS AI Pvt Ltd, Bengaluru (Feb 2025 – Aug 2025)',
+        'Current location: Kochi, Kerala, India'
+      ]
     }
   ];
 
   const STOP_WORDS = new Set([
     'a', 'an', 'the', 'is', 'are', 'was', 'were', 'in', 'on', 'at', 'to', 'for',
     'of', 'and', 'or', 'what', 'who', 'how', 'does', 'do', 'did', 'can', 'about',
-    'tell', 'me', 'his', 'him', 'he', 'with', 'from', 'by', 'this', 'that', 'any'
+    'tell', 'me', 'his', 'him', 'he', 'with', 'from', 'by', 'this', 'that', 'any',
+    'give', 'have'
   ]);
 
   function tokenize(text) {
@@ -141,7 +155,6 @@
       .filter((t) => t.length > 1 && !STOP_WORDS.has(t));
   }
 
-  // Lightweight TF-style lexical scorer for instant fallback retrieval
   function retrieveChunks(query, k = TOP_K) {
     const qTokens = tokenize(query);
     if (!qTokens.length) return CORPUS.slice(0, k).map((c) => ({ ...c, score: 0.25 }));
@@ -165,10 +178,9 @@
 
   function buildLocalReply(query, chunks) {
     if (!chunks.length) {
-      return 'Krishna’s chatbot could not find an exact match in the portfolio knowledge base for that query. Try asking about Self Introduction, Current Role, Flagship Projects, BTech degree, Claude and AI skills, or contact details.';
+      return 'Krishna’s chatbot could not find an exact match in the portfolio knowledge base for that query. Try asking about Self Introduction, Current Role, Flagship Projects, Tech Stack, Experience & Location, or Contact details.';
     }
     const top = chunks[0];
-    // Return phone & email cleanly without appending unrelated chunks
     if (top.id === 'CHUNK-09 // CONTACT') {
       return top.content;
     }
@@ -179,26 +191,31 @@
     return `${top.content}${extra ? `\n\nRelated context:\n${extra}` : ''}`;
   }
 
-  // DOM References (supports common IDs from index.html)
   const toggleBtn = document.getElementById('ragToggleBtn');
   const drawer = document.getElementById('ragDrawer');
   const closeBtn = document.getElementById('ragCloseBtn');
   const form = document.getElementById('ragForm');
   const input = document.getElementById('ragInput');
   const messagesEl = document.getElementById('ragMessages');
+  const inspectorToggleBtn = document.getElementById('inspectorToggleBtn');
+  const inspectorPanel = document.getElementById('vectorInspectorPanel');
   const chunksEl =
-    document.getElementById('ragChunks') || document.getElementById('ragSources');
+    document.getElementById('vectorChunksList') ||
+    document.getElementById('ragChunks') ||
+    document.getElementById('ragSources');
 
   if (!drawer || !messagesEl) return;
 
   function openDrawer() {
-    drawer.classList.remove('hidden', 'translate-y-4', 'opacity-0', 'pointer-events-none');
+    drawer.classList.remove('hidden');
+    drawer.classList.add('flex');
     drawer.setAttribute('aria-hidden', 'false');
     if (input) setTimeout(() => input.focus(), 120);
   }
 
   function closeDrawer() {
     drawer.classList.add('hidden');
+    drawer.classList.remove('flex');
     drawer.setAttribute('aria-hidden', 'true');
   }
 
@@ -216,7 +233,7 @@
     const bubble = document.createElement('div');
     bubble.className =
       role === 'user'
-        ? 'rag-msg-user max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line'
+        ? 'rag-msg-user max-w-[85%] ml-auto rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line'
         : 'rag-msg-bot max-w-[90%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs leading-relaxed text-zinc-200 whitespace-pre-line';
     bubble.innerHTML = escapeHtml(text);
     messagesEl.appendChild(bubble);
@@ -229,7 +246,7 @@
     chunksEl.innerHTML = '';
     if (!chunks || !chunks.length) {
       chunksEl.innerHTML =
-        '<span class="text-[10px] font-mono-tech text-zinc-500">No vector chunks matched.</span>';
+        '<p class="text-[10px] font-mono-tech text-zinc-500">No vector chunks matched.</p>';
       return;
     }
     chunks.forEach((chunk) => {
@@ -281,7 +298,6 @@
         );
       }
     } catch (_err) {
-      // Graceful client-side fallback when FastAPI /api/chat is unavailable
       thinkingBubble.innerHTML = escapeHtml(buildLocalReply(query, localChunks));
     } finally {
       messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -299,6 +315,12 @@
     closeBtn.addEventListener('click', closeDrawer);
   }
 
+  if (inspectorToggleBtn && inspectorPanel) {
+    inspectorToggleBtn.addEventListener('click', () => {
+      inspectorPanel.classList.toggle('hidden');
+    });
+  }
+
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -306,16 +328,19 @@
     });
   }
 
-  // Quick-prompt chips
+  // Quick-prompt chips (supports both data-q and data-query)
   document.querySelectorAll('.rag-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
-      const q = chip.getAttribute('data-query') || chip.textContent || '';
+      const q =
+        chip.getAttribute('data-q') ||
+        chip.getAttribute('data-query') ||
+        chip.textContent ||
+        '';
       if (drawer.classList.contains('hidden')) openDrawer();
       handleQuery(q);
     });
   });
 
-  // Expose helper for inline footer prompt bars or external triggers
   window.askKrishnasBot = (q) => {
     openDrawer();
     if (q) handleQuery(q);
@@ -353,7 +378,6 @@
     botBtn.classList.toggle('is-left-side', isLeft);
   }
 
-  // Eyes gently follow the cursor inside the visor bounds
   window.addEventListener('pointermove', (e) => {
     if (hasDragged || document.body.classList.contains('motion-paused')) return;
     const rect = botBtn.getBoundingClientRect();
@@ -368,7 +392,6 @@
     botBtn.style.setProperty('--eye-y', `${ey}px`);
   });
 
-  // Pointer drag start (mouse & touch)
   botBtn.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     const rect = botBtn.getBoundingClientRect();
@@ -414,7 +437,6 @@
   botBtn.addEventListener('pointerup', endDrag);
   botBtn.addEventListener('pointercancel', endDrag);
 
-  // Prevent opening the chat drawer when the user just finished dragging
   botBtn.addEventListener(
     'click',
     (e) => {
@@ -427,7 +449,6 @@
     true
   );
 
-  // Keep custom-dragged bot inside the viewport on window resize
   window.addEventListener('resize', () => {
     if (!botBtn.style.left) return;
     const rect = botBtn.getBoundingClientRect();

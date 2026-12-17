@@ -1,166 +1,123 @@
 (() => {
-  const video = document.getElementById('footerDevVideo');
-  const badge = document.getElementById('footerVideoBadge');
+  const stage = document.getElementById('footerWaveStage');
+  const statusEl = document.getElementById('footerWaveStatus');
   const motionBtn = document.getElementById('motionToggleBtn');
 
-  if (!video) {
+  if (!stage) {
     console.warn(
-      '[Footer] #footerDevVideo not found. Save the updated Step 5 video footer in index.html first.'
+      '[Footer] #footerWaveStage not found. Save the updated Step 5 SVG footer in index.html first.'
     );
     return;
   }
 
-  // Enforce muted inline looping properties for reliable browser autoplay
-  video.muted = true;
-  video.defaultMuted = true;
-  video.loop = true;
-  video.playsInline = true;
-
-  // Keyboard accessibility without modifying index.html
-  video.setAttribute('tabindex', '0');
-  video.setAttribute('role', 'button');
+  stage.setAttribute('tabindex', '0');
+  stage.setAttribute('role', 'button');
+  stage.setAttribute('title', 'Click to wave');
+  stage.classList.add('cursor-pointer');
 
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let userPaused = motionQuery.matches;
-  let isInView = true;
-  let isTabVisible = !document.hidden;
-  let hasLoadError = false;
+  let isInView = false;
+  let waveTimeout = null;
 
-  function isGlobalMotionPaused() {
+  function isMotionDisabled() {
+    if (motionQuery.matches) return true;
     if (document.body.classList.contains('motion-paused')) return true;
     if (motionBtn && /\boff\b/i.test(motionBtn.textContent || '')) return true;
     return false;
   }
 
-  let prevGlobalPaused = isGlobalMotionPaused();
+  let prevMotionDisabled = isMotionDisabled();
 
-  function updateUi(badgeLabel, showBadge, ariaLabel) {
-    if (badge) {
-      if (badgeLabel) badge.textContent = badgeLabel;
-      badge.classList.toggle('hidden', !showBadge);
-    }
-    video.setAttribute('aria-label', ariaLabel);
-    video.setAttribute('title', ariaLabel);
+  function setStatus(text) {
+    if (statusEl) statusEl.textContent = text;
   }
 
-  function safePlay() {
-    if (!video.paused) return;
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch((err) => {
-        if (err && err.name === 'NotAllowedError') {
-          updateUi('Paused', true, 'Click to play studio animation');
-        }
-      });
-    }
+  function stopWave(label) {
+    clearTimeout(waveTimeout);
+    stage.classList.remove('is-waving');
+    if (label) setStatus(label);
   }
 
-  function syncPlayback() {
-    if (hasLoadError) {
-      updateUi('Video missing', true, 'Footer video could not be loaded');
+  function triggerWave() {
+    if (isMotionDisabled()) {
+      stopWave('Motion paused');
       return;
     }
 
-    const globalPaused = isGlobalMotionPaused();
+    clearTimeout(waveTimeout);
+    stage.classList.remove('is-waving');
+    void stage.offsetWidth; // Force reflow so repeated clicks/scrolls restart cleanly
+    stage.classList.add('is-waving');
+    setStatus('Waving hello 👋');
 
-    if (globalPaused) {
-      video.pause();
-      updateUi('Motion Off', true, 'Turn Motion ON in the top bar to play animation');
-      return;
-    }
-
-    if (userPaused) {
-      video.pause();
-      updateUi('Paused', true, 'Click to play developer studio animation');
-      return;
-    }
-
-    // Pause decoding quietly when scrolled off-screen or tab is hidden (no badge shown)
-    if (!isInView || !isTabVisible) {
-      video.pause();
-      updateUi('Paused', false, 'Click to pause developer studio animation');
-      return;
-    }
-
-    safePlay();
-    updateUi('Paused', false, 'Click to pause developer studio animation');
+    waveTimeout = setTimeout(() => {
+      stage.classList.remove('is-waving');
+      setStatus(isMotionDisabled() ? 'Motion paused' : 'Bots coding');
+    }, 3100);
   }
 
-  function toggleManualPlayback() {
-    if (hasLoadError || isGlobalMotionPaused()) return;
-    userPaused = !video.paused;
-    syncPlayback();
-  }
-
-  // Click and keyboard (Enter / Space) play-pause toggle
-  video.addEventListener('click', toggleManualPlayback);
-  video.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      toggleManualPlayback();
-    }
-  });
-
-  // Catch missing/corrupt MP4 errors on both <video> and <source>
-  function handleLoadError() {
-    hasLoadError = true;
-    console.warn(
-      '[Footer] Could not load ./assets/footer-developer.mp4. Check the file path and filename inside assets/.'
-    );
-    syncPlayback();
-  }
-
-  video.addEventListener('error', handleLoadError);
-  video.querySelectorAll('source').forEach((srcEl) => {
-    srcEl.addEventListener('error', handleLoadError);
-  });
-
-  video.addEventListener('canplay', () => {
-    if (hasLoadError) {
-      hasLoadError = false;
-      syncPlayback();
-    }
-  });
-
-  // Only decode video frames while the footer is near the viewport
+  // Trigger wave whenever the footer scrolls into view
   if ('IntersectionObserver' in window) {
-    const viewObserver = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const wasInView = isInView;
           isInView = entry.isIntersecting;
-          syncPlayback();
+
+          if (isInView && !wasInView) {
+            triggerWave();
+          } else if (!isInView && wasInView) {
+            stopWave(isMotionDisabled() ? 'Motion paused' : 'Scroll down to wave');
+          }
         });
       },
-      { threshold: 0.05 }
+      { threshold: 0.15 }
     );
-    viewObserver.observe(video);
+    observer.observe(stage);
+  } else {
+    isInView = true;
+    triggerWave();
   }
 
-  // Pause automatically when switching browser tabs
-  document.addEventListener('visibilitychange', () => {
-    isTabVisible = !document.hidden;
-    syncPlayback();
+  // Click or keyboard (Enter / Space) re-triggers the wave
+  stage.addEventListener('click', triggerWave);
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      triggerWave();
+    }
   });
 
-  // React to live OS reduced-motion preference changes
-  const onMotionPrefChange = (e) => {
-    userPaused = e.matches;
-    syncPlayback();
+  // React to OS reduced-motion preference changes
+  const onMotionPrefChange = () => {
+    if (isMotionDisabled()) {
+      stopWave('Motion paused');
+    } else if (isInView) {
+      triggerWave();
+    } else {
+      setStatus('Scroll down to wave');
+    }
   };
+
   if (typeof motionQuery.addEventListener === 'function') {
     motionQuery.addEventListener('change', onMotionPrefChange);
   } else if (typeof motionQuery.addListener === 'function') {
     motionQuery.addListener(onMotionPrefChange);
   }
 
-  // Sync with header Motion toggle without double-toggling hero.js
+  // Sync with header Motion: ON / OFF toggle
   const stateObserver = new MutationObserver(() => {
-    const nextGlobalPaused = isGlobalMotionPaused();
-    if (prevGlobalPaused && !nextGlobalPaused) {
-      userPaused = false;
+    const nextDisabled = isMotionDisabled();
+    if (nextDisabled !== prevMotionDisabled) {
+      prevMotionDisabled = nextDisabled;
+      if (nextDisabled) {
+        stopWave('Motion paused');
+      } else if (isInView) {
+        triggerWave();
+      } else {
+        setStatus('Scroll down to wave');
+      }
     }
-    prevGlobalPaused = nextGlobalPaused;
-    syncPlayback();
   });
 
   stateObserver.observe(document.body, {
@@ -176,6 +133,8 @@
     });
   }
 
-  // Initial state sync
-  syncPlayback();
+  // Initial status sync
+  if (isMotionDisabled()) {
+    setStatus('Motion paused');
+  }
 })();

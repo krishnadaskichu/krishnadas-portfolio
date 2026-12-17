@@ -329,10 +329,10 @@ body {
 }
 
 /* =========================================================
-   Step 5: Animated Developer Studio Footer
+   Step 5: Pure-Code SVG Developer Studio Footer
    ========================================================= */
 .dev-footer-stage {
-  border: 1px solid rgba(250, 204, 21, 0.35);
+  border: 1px solid rgba(250, 204, 21, 0.38);
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.78),
     0 0 36px rgba(250, 204, 21, 0.1);
@@ -346,8 +346,66 @@ body {
     0 0 46px rgba(250, 204, 21, 0.2);
 }
 
-#footerDevVideo {
-  filter: contrast(1.03) saturate(1.04);
+.dev-char-bob {
+  transform-box: view-box;
+  transform-origin: 200px 180px;
+  animation: devIdleBob 3.2s ease-in-out infinite;
+}
+
+.bg-bot-bob {
+  transform-box: view-box;
+  transform-origin: 572px 115px;
+  animation: devIdleBob 2.6s ease-in-out infinite reverse;
+}
+
+.bg-bot-arm {
+  transform-box: view-box;
+  transform-origin: 551px 124px;
+  animation: botTypeTap 0.9s ease-in-out infinite;
+}
+
+.dev-waving-arm {
+  transform-box: view-box;
+  transform-origin: 228px 152px;
+  transform: rotate(0deg);
+  transition: transform 0.25s ease;
+}
+
+.dev-footer-stage.is-waving .dev-waving-arm {
+  animation: bigScrollWave 0.75s ease-in-out 4;
+}
+
+@keyframes bigScrollWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-28deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+  75% {
+    transform: rotate(-24deg);
+  }
+}
+
+@keyframes devIdleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes botTypeTap {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
 }
 
 /* =========================================================
@@ -577,6 +635,10 @@ body {
 
 /* Global Motion OFF & OS Reduced Motion */
 body.motion-paused .timeline-pulse-ring,
+body.motion-paused .dev-char-bob,
+body.motion-paused .bg-bot-bob,
+body.motion-paused .bg-bot-arm,
+body.motion-paused .dev-footer-stage.is-waving .dev-waving-arm,
 body.motion-paused .bot-fab-float,
 body.motion-paused .bot-pulse-ring,
 body.motion-paused .bot-antenna-dot,
@@ -592,6 +654,10 @@ body.motion-paused .animate-pulse {
   }
 
   .timeline-pulse-ring,
+  .dev-char-bob,
+  .bg-bot-bob,
+  .bg-bot-arm,
+  .dev-footer-stage.is-waving .dev-waving-arm,
   .bot-fab-float,
   .bot-pulse-ring,
   .bot-antenna-dot,
